@@ -13,7 +13,7 @@ go
 
 -- siparis detay ekleme
 insert into SiparisDetay (SiparisID, UrunID, Adet, BirimFiyat)
-values (1, 1, 2, 50);
+values (1, 1, 2, 65);
 go
 
 -- trigger kontrolu
