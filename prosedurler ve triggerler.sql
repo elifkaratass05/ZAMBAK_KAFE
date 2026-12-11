@@ -43,7 +43,7 @@ begin
 end;
 go
 
--- siparis ve masa islemleri
+
 create procedure sp_MasalariGetir
 as
 begin
@@ -103,7 +103,7 @@ begin
 end;
 go
 
--- triggerlar
+
 create trigger trg_MasaDoluYap
 on Siparisler
 after insert
@@ -138,7 +138,7 @@ begin
 end;
 go
 
--- rapor ve ozel sorgular
+
 create procedure sp_EnPahaliUrun
 as
 begin
