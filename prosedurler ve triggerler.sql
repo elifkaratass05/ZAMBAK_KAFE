@@ -169,7 +169,7 @@ begin
 end;
 go
 
--- en ucuz urunu getiren prosedur
+
 create procedure sp_EnUcuzUrun
 as
 begin
@@ -177,7 +177,6 @@ begin
 end;
 go
 
--- toplam ciroyu hesaplayan prosedur
 create procedure sp_ToplamCiro
 as
 begin
