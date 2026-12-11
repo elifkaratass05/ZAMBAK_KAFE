@@ -168,3 +168,19 @@ begin
     order by ToplamHarcama desc;
 end;
 go
+
+-- en ucuz urunu getiren prosedur
+create procedure sp_EnUcuzUrun
+as
+begin
+    select top 1 UrunAdi, Fiyat from Urunler order by Fiyat asc;
+end;
+go
+
+-- toplam ciroyu hesaplayan prosedur
+create procedure sp_ToplamCiro
+as
+begin
+    select sum(Adet * BirimFiyat) as ToplamCiro from SiparisDetay;
+end;
+go
