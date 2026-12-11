@@ -21,4 +21,6 @@ go
 
 exec sp_EnPahaliUrun;
 exec sp_EnCokSatanUrun;
+exec sp_EnUcuzUrun;
+exec sp_ToplamCiro;
 go
