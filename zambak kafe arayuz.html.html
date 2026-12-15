@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAMBAK KAFE | Masa ve Sipariş Yönetim Paneli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cafe: {
+                            cream: '#FAF7F2',
+                            latte: '#F2ECE1',
+                            espresso: '#2C1E16',
+                            mocha: '#4A3525',
+                            sage: '#2E6F40',
+                            sageLight: '#E6F2EA',
+                            terracotta: '#C85A32',
+                            terracottaLight: '#FBECE6',
+                            gold: '#D49A3A'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-cafe-cream text-cafe-espresso min-h-screen flex flex-col antialiased selection:bg-cafe-sage selection:text-white">
+
+    <header class="bg-cafe-espresso text-cafe-cream shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-cafe-gold/20 border border-cafe-gold/40 flex items-center justify-center text-cafe-gold">
+                    <i class="fa-solid fa-mug-hot text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-xl tracking-tight text-white">ZAMBAK KAFE</h1>
+                    <p class="text-xs text-stone-300">Veritabanı Yönetim Sistemi & Otomasyon Arayüzü</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3 text-xs sm:text-sm">
+                <span class="hidden md:inline-flex items-center px-3 py-1.5 rounded-lg bg-white/10 text-stone-200 border border-white/10">
+                    <i class="fa-solid fa-database text-cafe-gold mr-2"></i>
+                    DB: <strong class="ml-1 text-white font-mono">ZAMBAK_KAFE</strong>
+                </span>
+                <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium transition flex items-center gap-2 border border-white/15">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Başlangıç Verilerine Dön</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <section aria-label="Özet Raporlar">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-display font-bold text-base text-cafe-mocha flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-cafe-sage"></i>
+                    <span>Canlı Raporlar (Stored Procedures)</span>
+                </h2>
+                <span class="text-xs text-stone-500 hidden sm:inline">Her işlemde prosedürler otomatik güncellenir</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">Toplam Ciro</p>
+                            <h3 id="kpi-ciro" class="font-display font-extrabold text-2xl text-cafe-espresso mt-1">490.00 ₺</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-cafe-sageLight text-cafe-sage flex items-center justify-center">
+                            <i class="fa-solid fa-turkish-lira-sign text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-xs">
+                        <span class="font-mono text-cafe-sage font-medium bg-cafe-sageLight/60 px-2 py-0.5 rounded">sp_ToplamCiro</span>
+                        <span class="text-stone-400">SiparisDetay</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">En Çok Satan Ürün</p>
+                            <h3 id="kpi-en-cok-satan" class="font-display font-bold text-lg text-cafe-espresso mt-1">Türk Kahvesi</h3>
+                            <p id="kpi-en-cok-satan-adet" class="text-xs font-semibold text-cafe-terracotta mt-0.5">8 Adet Satıldı</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-cafe-gold flex items-center justify-center">
+                            <i class="fa-solid fa-award text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
+                        <span class="font-mono text-amber-800 font-medium bg-amber-50 px-2 py-0.5 rounded">sp_EnCokSatanUrun</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">En Pahalı Ürün</p>
+                            <h3 id="kpi-en-pahali" class="font-display font-bold text-lg text-cafe-espresso mt-1">Cheesecake</h3>
+                            <p id="kpi-en-pahali-fiyat" class="text-xs font-semibold text-stone-600 mt-0.5">150.00 ₺</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-cafe-terracottaLight text-cafe-terracotta flex items-center justify-center">
+                            <i class="fa-solid fa-crown text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
+                        <span class="font-mono text-cafe-terracotta font-medium bg-cafe-terracottaLight/70 px-2 py-0.5 rounded">sp_EnPahaliUrun</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">En Ucuz Ürün</p>
+                            <h3 id="kpi-en-ucuz" class="font-display font-bold text-lg text-cafe-espresso mt-1">Türk Kahvesi</h3>
+                            <p id="kpi-en-ucuz-fiyat" class="text-xs font-semibold text-stone-600 mt-0.5">65.00 ₺</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-stone-100 text-cafe-mocha flex items-center justify-center">
+                            <i class="fa-solid fa-tag text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
+                        <span class="font-mono text-stone-700 font-medium bg-stone-100 px-2 py-0.5 rounded">sp_EnUcuzUrun</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="font-display font-bold text-lg text-cafe-espresso">Kafe Masaları</h2>
+                            <p class="text-xs text-stone-500">Tablo: <span class="font-mono">dbo.Masalar</span> (İşlem için masa seçin)</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="inline-flex items-center gap-1 text-cafe-sage font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cafe-sage"></span> Boş
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-cafe-terracotta font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cafe-terracotta"></span> Dolu
+                            </span>
+                        </div>
+                    </div>
+
+                    <div id="tables-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+                    <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Seçili Masa Adisyonu</span>
+                            <h3 id="selected-table-title" class="font-display font-bold text-lg text-cafe-espresso">Masa 2</h3>
+                        </div>
+                        <span id="selected-table-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-cafe-terracottaLight text-cafe-terracotta">
+                            Dolu
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 my-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Personel (PersonelID)</label>
+                            <select id="select-personel" class="w-full text-xs rounded-xl border border-stone-200 bg-cafe-cream/60 px-2.5 py-2 text-cafe-espresso focus:outline-none focus:border-cafe-sage">
+                                <option value="1">1 - Ahmet Yılmaz</option>
+                                <option value="2">2 - Elif Kaya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Müşteri (MusteriID)</label>
+                            <select id="select-musteri" class="w-full text-xs rounded-xl border border-stone-200 bg-cafe-cream/60 px-2.5 py-2 text-cafe-espresso focus:outline-none focus:border-cafe-sage">
+                                <option value="1">1 - Zeynep Demir</option>
+                                <option value="2">2 - Caner Aydın</option>
+                                <option value="3">3 - Misafir Müşteri</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="order-items-container" class="my-3 min-h-[120px] max-h-[240px] overflow-y-auto divide-y divide-stone-100"></div>
+
+                    <div class="pt-3 border-t border-stone-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-stone-600">Masa Toplam Tutarı:</span>
+                            <span id="selected-table-total" class="font-display font-extrabold text-xl text-cafe-espresso">390.00 ₺</span>
+                        </div>
+                        <button id="btn-close-table" onclick="closeTableBill()" class="w-full py-3 px-4 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2 bg-cafe-sage hover:bg-emerald-800 text-white shadow-sm cursor-pointer">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Hesabı Kapat & Masayı Boşalt</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <div>
+                            <h2 class="font-display font-bold text-lg text-cafe-espresso">Kafe Menüsü & Sipariş Ekle</h2>
+                            <p class="text-xs text-stone-500">Tablo: <span class="font-mono">dbo.Urunler</span> & <span class="font-mono">dbo.Kategoriler</span></p>
+                        </div>
+
+                        <div id="category-filters" class="flex flex-wrap gap-1.5">
+                            <button onclick="filterCategory('all')" data-cat="all" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cafe-espresso text-white transition">
+                                Tümü
+                            </button>
+                            <button onclick="filterCategory(1)" data-cat="1" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cafe-latte text-cafe-mocha hover:bg-stone-200 transition">
+                                Sıcak İçecekler
+                            </button>
+                            <button onclick="filterCategory(2)" data-cat="2" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cafe-latte text-cafe-mocha hover:bg-stone-200 transition">
+                                Soğuk İçecekler
+                            </button>
+                            <button onclick="filterCategory(3)" data-cat="3" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cafe-latte text-cafe-mocha hover:bg-stone-200 transition">
+                                Tatlılar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+
+                <div class="bg-cafe-espresso text-stone-200 rounded-2xl p-5 shadow-md border border-cafe-mocha">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <h3 class="font-display font-bold text-sm text-white">SQL İşlem Günlüğü (Trigger & Procedure Log)</h3>
+                        </div>
+                        <button onclick="clearLogs()" class="text-xs text-stone-400 hover:text-white transition">Temizle</button>
+                    </div>
+                    <p class="text-xs text-stone-400 mb-3">
+                        Arayüzde yaptığınız her işlemde arka planda tetiklenen SQL Server nesneleri burada canlı gösterilir:
+                    </p>
+                    <div id="sql-log-feed" class="space-y-2 max-h-[210px] overflow-y-auto font-mono text-xs pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-stone-200/80 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-2">
+            <span><strong>ZAMBAK_KAFE</strong> Veritabanı Otomasyon Prototipi (7 İlişkisel Tablo, Trigger & Stored Procedure)</span>
+            <span>Veritabanı Yönetim Sistemleri Final Projesi</span>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        const initialDatabaseState = {
+            masalar: [
+                { MasaID: 1, MasaNo: 'Masa 1', Kapasite: 2, Durum: 'Boş', aktifSiparis: [] },
+                {
+                    MasaID: 2,
+                    MasaNo: 'Masa 2',
+                    Kapasite: 4,
+                    Durum: 'Dolu',
+                    aktifSiparis: [
+                        { UrunID: 1, UrunAdi: 'Türk Kahvesi', Adet: 6, BirimFiyat: 65.00 }
+                    ]
+                },
+                { MasaID: 3, MasaNo: 'Masa 3', Kapasite: 4, Durum: 'Boş', aktifSiparis: [] },
+                { MasaID: 4, MasaNo: 'Masa 4', Kapasite: 6, Durum: 'Boş', aktifSiparis: [] },
+                { MasaID: 5, MasaNo: 'Bahçe 1', Kapasite: 4, Durum: 'Boş', aktifSiparis: [] }
+            ],
+            urunler: [
+                { UrunID: 1, UrunAdi: 'Türk Kahvesi', Fiyat: 65.00, Stok: 94, KategoriID: 1, KategoriAdi: 'Sıcak İçecekler', icon: 'fa-mug-hot' },
+                { UrunID: 2, UrunAdi: 'Filtre Kahve', Fiyat: 75.00, Stok: 80, KategoriID: 1, KategoriAdi: 'Sıcak İçecekler', icon: 'fa-mug-saucer' },
+                { UrunID: 3, UrunAdi: 'Cheesecake', Fiyat: 150.00, Stok: 25, KategoriID: 3, KategoriAdi: 'Tatlılar', icon: 'fa-cake-candles' },
+                { UrunID: 4, UrunAdi: 'Limonata', Fiyat: 85.00, Stok: 50, KategoriID: 2, KategoriAdi: 'Soğuk İçecekler', icon: 'fa-glass-water' },
+                { UrunID: 5, UrunAdi: 'Ice Latte', Fiyat: 95.00, Stok: 60, KategoriID: 2, KategoriAdi: 'Soğuk İçecekler', icon: 'fa-whiskey-glass' },
+                { UrunID: 6, UrunAdi: 'Tiramisu', Fiyat: 135.00, Stok: 18, KategoriID: 3, KategoriAdi: 'Tatlılar', icon: 'fa-cookie-bite' }
+            ],
+            gecmisSatislar: [
+                { UrunID: 1, UrunAdi: 'Türk Kahvesi', Adet: 2, BirimFiyat: 50.00 }
+            ]
+        };
+
+        let db = JSON.parse(JSON.stringify(initialDatabaseState));
+        let selectedMasaID = 2;
+        let activeCategory = 'all';
+
+        window.onload = function () {
+            renderAll();
+            loadInitialLogs();
+        };
+
+        function loadInitialLogs() {
+            addSqlLog('PROC', 'exec sp_ToplamCiro; -> Toplam Ciro: 490.00 ₺ (100.00 ₺ geçmiş + 390.00 ₺ Masa 2 aktif).');
+            addSqlLog('TRIGGER', 'trg_StokDusur -> SiparisDetay (6x Türk Kahvesi) eklendi, stok 100 -> 94 olarak güncellendi.');
+            addSqlLog('TRIGGER', 'trg_MasaDoluYap -> Masa 2 için yeni sipariş açıldı, masa durumu "Dolu" yapıldı.');
+            addSqlLog('SYSTEM', 'ZAMBAK_KAFE veritabanı test verileri yüklendi.');
+        }
+
+        function renderAll() {
+            renderTables();
+            renderSelectedTableDetails();
+            renderMenu();
+            updateKPIs();
+        }
+
+        function renderTables() {
+            const grid = document.getElementById('tables-grid');
+            grid.innerHTML = '';
+
+            db.masalar.forEach(masa => {
+                const isSelected = masa.MasaID === selectedMasaID;
+                const isOccupied = masa.Durum === 'Dolu';
+
+                const card = document.createElement('button');
+                card.onclick = () => selectTable(masa.MasaID);
+                card.className = `p-4 rounded-2xl border-2 text-left transition flex flex-col justify-between ${
+                    isSelected
+                        ? 'border-cafe-espresso bg-cafe-latte/70 shadow-sm'
+                        : 'border-stone-200/80 bg-cafe-cream/40 hover:border-stone-300'
+                }`;
+
+                const tableTotal = masa.aktifSiparis.reduce((sum, item) => sum + (item.Adet * item.BirimFiyat), 0);
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <span class="font-display font-bold text-base text-cafe-espresso">${masa.MasaNo}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                            isOccupied
+                                ? 'bg-cafe-terracottaLight text-cafe-terracotta'
+                                : 'bg-cafe-sageLight text-cafe-sage'
+                        }">
+                            ${masa.Durum}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between w-full text-xs text-stone-500 mt-1">
+                        <span><i class="fa-solid fa-user-group mr-1"></i>${masa.Kapasite} Kişilik</span>
+                        ${isOccupied ? `<span class="font-bold text-cafe-espresso">${tableTotal.toFixed(2)} ₺</span>` : '<span>Müsait</span>'}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectTable(masaID) {
+            selectedMasaID = masaID;
+            renderTables();
+            renderSelectedTableDetails();
+        }
+
+        function renderSelectedTableDetails() {
+            const masa = db.masalar.find(m => m.MasaID === selectedMasaID);
+            if (!masa) return;
+
+            document.getElementById('selected-table-title').textContent = `${masa.MasaNo} (${masa.Kapasite} Kişilik)`;
+            const badge = document.getElementById('selected-table-badge');
+            const isOccupied = masa.Durum === 'Dolu';
+
+            badge.textContent = masa.Durum;
+            badge.className = `px-3 py-1 rounded-full text-xs font-bold ${
+                isOccupied ? 'bg-cafe-terracottaLight text-cafe-terracotta' : 'bg-cafe-sageLight text-cafe-sage'
+            }`;
+
+            const container = document.getElementById('order-items-container');
+            const closeBtn = document.getElementById('btn-close-table');
+
+            if (masa.aktifSiparis.length === 0) {
+                container.innerHTML = `
+                    <div class="py-8 text-center text-stone-400 text-xs">
+                        <i class="fa-regular fa-clipboard text-2xl mb-2 block text-stone-300"></i>
+                        Bu masada henüz açık sipariş yok.<br>Sağdaki menüden ürün ekleyebilirsiniz.
+                    </div>
+                `;
+                document.getElementById('selected-table-total').textContent = '0.00 ₺';
+                closeBtn.disabled = true;
+                closeBtn.className = 'w-full py-3 px-4 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2 bg-stone-200 text-stone-400 cursor-not-allowed';
+            } else {
+                container.innerHTML = '';
+                let total = 0;
+
+                masa.aktifSiparis.forEach(item => {
+                    const rowTotal = item.Adet * item.BirimFiyat;
+                    total += rowTotal;
+
+                    const row = document.createElement('div');
+                    row.className = 'py-2.5 flex items-center justify-between text-sm';
+                    row.innerHTML = `
+                        <div>
+                            <p class="font-semibold text-cafe-espresso">${item.UrunAdi}</p>
+                            <p class="text-xs text-stone-500">${item.Adet} Adet x ${item.BirimFiyat.toFixed(2)} ₺</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-cafe-espresso">${rowTotal.toFixed(2)} ₺</span>
+                            <button onclick="removeOrderItem(${item.UrunID})" title="1 Adet Azalt" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-red-100 text-stone-600 hover:text-red-600 transition flex items-center justify-center">
+                                <i class="fa-solid fa-minus text-xs"></i>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                });
+
+                document.getElementById('selected-table-total').textContent = `${total.toFixed(2)} ₺`;
+                closeBtn.disabled = false;
+                closeBtn.className = 'w-full py-3 px-4 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2 bg-cafe-sage hover:bg-emerald-800 text-white shadow-sm cursor-pointer';
+            }
+        }
+
+        function filterCategory(catId) {
+            activeCategory = catId;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const isMatch = String(btn.dataset.cat) === String(catId);
+                btn.className = isMatch
+                    ? 'cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cafe-espresso text-white transition'
+                    : 'cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cafe-latte text-cafe-mocha hover:bg-stone-200 transition';
+            });
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+
+            const filtered = activeCategory === 'all'
+                ? db.urunler
+                : db.urunler.filter(u => u.KategoriID === Number(activeCategory));
+
+            filtered.forEach(urun => {
+                const outOfStock = urun.Stok <= 0;
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-stone-200/80 bg-cafe-cream/40 hover:bg-white hover:shadow-sm transition flex flex-col justify-between';
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-cafe-latte text-cafe-mocha flex items-center justify-center shrink-0">
+                                <i class="fa-solid ${urun.icon} text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-medium text-stone-400">${urun.KategoriAdi}</span>
+                                <h4 class="font-display font-bold text-base text-cafe-espresso">${urun.UrunAdi}</h4>
+                            </div>
+                        </div>
+                        <span class="font-display font-extrabold text-base text-cafe-sage">${urun.Fiyat.toFixed(2)} ₺</span>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between">
+                        <span class="text-xs font-medium ${urun.Stok < 10 ? 'text-cafe-terracotta font-bold' : 'text-stone-500'}">
+                            <i class="fa-solid fa-boxes-stacked mr-1"></i>Stok: <strong>${urun.Stok}</strong>
+                        </span>
+                        <button onclick="addOrderToSelectedTable(${urun.UrunID})" ${outOfStock ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+                            outOfStock
+                                ? 'bg-stone-200 text-stone-400 cursor-not-allowed'
+                                : 'bg-cafe-espresso hover:bg-cafe-mocha text-white active:scale-95'
+                        }">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Masaya Ekle</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function addOrderToSelectedTable(urunID) {
+            const masa = db.masalar.find(m => m.MasaID === selectedMasaID);
+            const urun = db.urunler.find(u => u.UrunID === urunID);
+            if (!masa || !urun) return;
+
+            if (urun.Stok <= 0) {
+                showToast('Bu ürünün stoğu tükenmiştir!', 'error');
+                return;
+            }
+
+            const wasEmpty = masa.Durum === 'Boş';
+
+            if (wasEmpty) {
+                masa.Durum = 'Dolu';
+                addSqlLog('INSERT', `insert into Siparisler (MasaID, MusteriID, PersonelID) values (${masa.MasaID}, ${document.getElementById('select-musteri').value}, ${document.getElementById('select-personel').value});`);
+                addSqlLog('TRIGGER', `trg_MasaDoluYap tetiklendi -> ${masa.MasaNo} durumu 'Dolu' olarak güncellendi.`);
+            }
+
+            const existingItem = masa.aktifSiparis.find(item => item.UrunID === urunID);
+            if (existingItem) {
+                existingItem.Adet += 1;
+            } else {
+                masa.aktifSiparis.push({
+                    UrunID: urun.UrunID,
+                    UrunAdi: urun.UrunAdi,
+                    Adet: 1,
+                    BirimFiyat: urun.Fiyat
+                });
+            }
+
+            urun.Stok -= 1;
+            addSqlLog('INSERT', `insert into SiparisDetay (UrunID, Adet, BirimFiyat) values (${urun.UrunID}, 1, ${urun.Fiyat.toFixed(2)});`);
+            addSqlLog('TRIGGER', `trg_StokDusur tetiklendi -> '${urun.UrunAdi}' stoğu 1 düştü (Yeni Stok: ${urun.Stok}).`);
+            addSqlLog('PROC', `exec sp_ToplamCiro; exec sp_EnCokSatanUrun; -> Raporlar güncellendi.`);
+
+            renderAll();
+            showToast(`${masa.MasaNo} adisyonuna 1x ${urun.UrunAdi} eklendi.`);
+        }
+
+        function removeOrderItem(urunID) {
+            const masa = db.masalar.find(m => m.MasaID === selectedMasaID);
+            const urun = db.urunler.find(u => u.UrunID === urunID);
+            if (!masa || !urun) return;
+
+            const idx = masa.aktifSiparis.findIndex(item => item.UrunID === urunID);
+            if (idx === -1) return;
+
+            masa.aktifSiparis[idx].Adet -= 1;
+            urun.Stok += 1;
+
+            if (masa.aktifSiparis[idx].Adet <= 0) {
+                masa.aktifSiparis.splice(idx, 1);
+            }
+
+            if (masa.aktifSiparis.length === 0) {
+                masa.Durum = 'Boş';
+                addSqlLog('UPDATE', `${masa.MasaNo} sipariş kalemi kalmadığı için 'Boş' durumuna alındı.`);
+            } else {
+                addSqlLog('UPDATE', `${masa.MasaNo} adisyonundan 1x ${urun.UrunAdi} iptal edildi, stok iade edildi.`);
+            }
+
+            renderAll();
+        }
+
+        function closeTableBill() {
+            const masa = db.masalar.find(m => m.MasaID === selectedMasaID);
+            if (!masa || masa.aktifSiparis.length === 0) return;
+
+            const masaTotal = masa.aktifSiparis.reduce((sum, i) => sum + (i.Adet * i.BirimFiyat), 0);
+
+            masa.aktifSiparis.forEach(item => {
+                db.gecmisSatislar.push({ ...item });
+            });
+
+            masa.aktifSiparis = [];
+            masa.Durum = 'Boş';
+
+            addSqlLog('PROC', `sp_MasaDurumGuncelle çalıştı -> ${masa.MasaNo} hesabı (${masaTotal.toFixed(2)} ₺) kapatıldı ve masa 'Boş' yapıldı.`);
+            renderAll();
+            showToast(`${masa.MasaNo} hesabı kapatıldı (${masaTotal.toFixed(2)} ₺).`);
+        }
+
+        function updateKPIs() {
+            const allSales = [...db.gecmisSatislar];
+            db.masalar.forEach(m => {
+                m.aktifSiparis.forEach(item => allSales.push(item));
+            });
+
+            const toplamCiro = allSales.reduce((sum, item) => sum + (item.Adet * item.BirimFiyat), 0);
+            document.getElementById('kpi-ciro').textContent = `${toplamCiro.toFixed(2)} ₺`;
+
+            const salesByProduct = {};
+            allSales.forEach(item => {
+                if (!salesByProduct[item.UrunAdi]) salesByProduct[item.UrunAdi] = 0;
+                salesByProduct[item.UrunAdi] += item.Adet;
+            });
+
+            let topProduct = 'Türk Kahvesi';
+            let topCount = 0;
+            for (const [name, count] of Object.entries(salesByProduct)) {
+                if (count > topCount) {
+                    topCount = count;
+                    topProduct = name;
+                }
+            }
+            document.getElementById('kpi-en-cok-satan').textContent = topProduct;
+            document.getElementById('kpi-en-cok-satan-adet').textContent = `${topCount} Adet Satıldı`;
+
+            const sortedByPrice = [...db.urunler].sort((a, b) => b.Fiyat - a.Fiyat);
+            const mostExpensive = sortedByPrice[0];
+            const cheapest = sortedByPrice[sortedByPrice.length - 1];
+
+            document.getElementById('kpi-en-pahali').textContent = mostExpensive.UrunAdi;
+            document.getElementById('kpi-en-pahali-fiyat').textContent = `${mostExpensive.Fiyat.toFixed(2)} ₺`;
+
+            document.getElementById('kpi-en-ucuz').textContent = cheapest.UrunAdi;
+            document.getElementById('kpi-en-ucuz-fiyat').textContent = `${cheapest.Fiyat.toFixed(2)} ₺`;
+        }
+
+        function addSqlLog(type, message) {
+            const feed = document.getElementById('sql-log-feed');
+            const now = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            let badgeClass = 'bg-stone-700 text-stone-200';
+            if (type === 'TRIGGER') badgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
+            if (type === 'PROC') badgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+            if (type === 'UPDATE') badgeClass = 'bg-sky-500/20 text-sky-300 border border-sky-500/40';
+
+            const entry = document.createElement('div');
+            entry.className = 'p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-start gap-2.5';
+            entry.innerHTML = `
+                <span class="text-stone-400 shrink-0">[${now}]</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${badgeClass}">${type}</span>
+                <span class="text-stone-200 leading-relaxed">${message}</span>
+            `;
+            feed.prepend(entry);
+        }
+
+        function clearLogs() {
+            document.getElementById('sql-log-feed').innerHTML = '';
+        }
+
+        function resetDemoData() {
+            db = JSON.parse(JSON.stringify(initialDatabaseState));
+            selectedMasaID = 2;
+            activeCategory = 'all';
+            filterCategory('all');
+            renderAll();
+            clearLogs();
+            loadInitialLogs();
+            showToast('Başlangıç verilerine dönüldü.');
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 transition transform translate-y-0 ${
+                type === 'error' ? 'bg-red-600 text-white' : 'bg-cafe-espresso text-white border border-cafe-gold/40'
+            }`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-cafe-gold'}"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
