@@ -22,9 +22,9 @@ Kategoriler, Urunler, Masalar, Musteriler, Personeller, Siparisler, SiparisDetay
 
 sp_ToplamCiro, sp_EnCokSatanUrun, sp_EnPahaliUrun, sp_EnUcuzUrun
 
-sp_MasaDurumGuncelle, sp_MasalariGetir, sp_MasaSiparisDetayGetir, sp_MasaSiparisEkle
+sp_HesapKapat, sp_MasalariGetir, sp_MasaSiparisDetayGetir, sp_MasaSiparisEkle
 
-trg_StokDusur: Sipariş eklendiğinde ürün stoğunu otomatik düşürür.
+trg_StokDus: Sipariş eklendiğinde ürün stoğunu otomatik düşürür.
 
 trg_MasaDoluYap: Masaya sipariş açıldığında durumu Dolu yapar.
 
