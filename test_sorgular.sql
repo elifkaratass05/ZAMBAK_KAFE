@@ -7,7 +7,7 @@ go
 
 
 insert into Siparisler (MasaID, MusteriID, PersonelID, Tarih, ToplamTutar, Durum)
-values (2, 1, 1, getdate(), 0, 'Acik');
+values (2, 1, 1, getdate(), 0, 'Aktif');
 go
 
 insert into SiparisDetay (SiparisID, UrunID, Adet, BirimFiyat)
